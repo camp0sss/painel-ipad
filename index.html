@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Painel">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#071021">
+<title>Painel</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="app.css?v=4">
+</head>
+<body>
+
+<div id="bg" aria-hidden="true">
+  <div class="bg-layer" id="bgA"></div>
+  <div class="bg-layer" id="bgB"></div>
+  <div class="bg-shade"></div>
+</div>
+
+<div id="app">
+  <header id="top">
+    <div id="hello">
+      <div id="greeting">Boa noite</div>
+      <div id="dateLine">terça-feira, 16 de dezembro</div>
+    </div>
+    <div id="topRight">
+      <button id="btnSettings" class="icon-btn" aria-label="Configurações" title="Configurações">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="topRow">
+    <div id="clockWrap">
+      <div id="clock"><span id="clockHM">--:--</span><span id="clockSec"></span></div>
+    </div>
+
+    <div id="radioCard" class="card">
+      <div class="card-head">
+        <span class="card-title">Rádio</span>
+        <span id="radioStatus" class="muted small">Parada</span>
+      </div>
+      <div id="radioBody">
+        <div class="radio-main">
+          <button id="radioPlay" class="play-btn" aria-label="Tocar rádio">
+            <svg id="icoPlay" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <svg id="icoPause" class="hidden" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <div class="radio-info">
+            <div id="radioName">Nenhuma estação configurada</div>
+            <div id="radioStations" class="chips"></div>
+          </div>
+          <div class="volume">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <input id="radioVol" type="range" min="0" max="100" step="1" value="60" aria-label="Volume">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="stack">
+    <section id="weatherCard" class="card">
+      <div class="card-head">
+        <span class="card-title">Clima</span>
+        <span id="weatherCity" class="muted small"></span>
+      </div>
+      <div id="weatherBody">
+        <div class="w-empty">Carregando previsão...</div>
+      </div>
+    </section>
+
+    <section id="scoreCard" class="card">
+      <div class="card-head">
+        <span class="card-title">Placar</span>
+        <span class="muted small">toque no número para marcar</span>
+      </div>
+      <div class="score-teams">
+        <div class="score-team score-blue">
+          <div id="scoreNameBlue" class="score-name">Time Azul</div>
+          <button id="scoreBlue" class="score-num" aria-label="Marcar ponto do time azul">0</button>
+          <button id="scoreBlueMinus" class="score-minus" aria-label="Diminuir um ponto do time azul">-1</button>
+        </div>
+        <div class="score-team score-red">
+          <div id="scoreNameRed" class="score-name">Time Vermelho</div>
+          <button id="scoreRed" class="score-num" aria-label="Marcar ponto do time vermelho">0</button>
+          <button id="scoreRedMinus" class="score-minus" aria-label="Diminuir um ponto do time vermelho">-1</button>
+        </div>
+      </div>
+    </section>
+
+    <a id="mapWidget" class="widget map-widget" href="#" aria-label="Abrir no app Maps">
+      <div class="widget-head">
+        <span class="widget-title">Mapa</span>
+        <span class="map-open">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Abrir no Maps
+        </span>
+      </div>
+      <div id="mapBox" class="map-box"><div class="widget-empty">Carregando mapa...</div></div>
+      <div id="mapCity" class="map-city"></div>
+      <div class="map-attrib">© OpenStreetMap</div>
+    </a>
+
+    <section id="galleryWidget" class="widget gallery-widget">
+      <div class="widget-head">
+        <span class="widget-title">Galeria</span>
+        <div class="file-btn">
+          <input type="file" id="galleryFile" accept="image/*" multiple aria-label="Adicionar fotos do iPad">
+          <span>+ Fotos do iPad</span>
+        </div>
+      </div>
+      <div id="galleryBox" class="gallery-box">
+        <div class="gallery-layer" id="galA"></div>
+        <div class="gallery-layer" id="galB"></div>
+        <div id="galleryEmpty" class="widget-empty">Nenhuma foto ainda.<br>Toque em <b>+ Fotos do iPad</b> para escolher da sua galeria.</div>
+      </div>
+    </section>
+
+    <section id="agendaCard" class="card">
+      <div class="card-head">
+        <span class="card-title">Agenda</span>
+        <button id="btnNewEvent" class="icon-btn small" aria-label="Novo compromisso" title="Novo compromisso">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <div id="eventForm" class="event-form hidden">
+        <input id="evTitle" type="text" placeholder="Ex.: Dentista" maxlength="70">
+        <div class="event-form-row">
+          <input id="evDate" type="date" aria-label="Data">
+          <input id="evTime" type="time" aria-label="Hora (opcional)">
+          <button id="btnAddEvent" class="btn small-btn primary">Adicionar</button>
+        </div>
+      </div>
+
+      <div id="eventList" class="list scroll"></div>
+    </section>
+  </main>
+</div>
+
+<div id="sleep" aria-hidden="true">
+  <div id="sleepClock">--:--</div>
+  <div class="sleep-hint">toque para acordar</div>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Configurações">
+  <div class="modal-back" id="modalBack"></div>
+  <div class="sheet scroll">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title">Configurações</div>
+        <div class="sheet-sub">Ajuste o painel do seu jeito</div>
+      </div>
+      <button id="btnCloseSettings" class="icon-btn" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div id="welcome" class="welcome hidden">
+      <b>Bem-vindo(a)!</b> Escolha seu nome e sua cidade para começar. Tudo fica salvo na nuvem e vale para todos os dispositivos que abrirem o painel.
+    </div>
+
+    <div class="form-section">
+      <div class="form-title">Você</div>
+      <label class="field">
+        <span>Como quer ser chamado(a)?</span>
+        <input id="setName" type="text" maxlength="24" placeholder="Seu nome (opcional)">
+      </label>
+      <div class="field">
+        <span>Sua cidade (para a previsão do tempo)</span>
+        <div class="search-row">
+          <input id="setCityQuery" type="text" placeholder="Ex.: Curitiba, São Paulo, Recife" maxlength="60">
+          <button id="btnCitySearch" class="btn small-btn">Buscar</button>
+        </div>
+        <div id="cityResults" class="city-results"></div>
+        <div id="cityChosen" class="chosen-city"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-title">Placar</div>
+      <div class="form-row">
+        <label class="field half">
+          <span>Nome do time azul</span>
+          <input id="setBlueName" type="text" maxlength="16" placeholder="Time Azul">
+        </label>
+        <label class="field half">
+          <span>Nome do time vermelho</span>
+          <input id="setRedName" type="text" maxlength="16" placeholder="Time Vermelho">
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-title">Relógio e clima</div>
+      <div class="form-row checks">
+        <label class="check"><input id="setClock24" type="checkbox"><span>Formato 24 horas</span></label>
+        <label class="check"><input id="setSeconds" type="checkbox"><span>Mostrar segundos</span></label>
+      </div>
+      <div class="form-row">
+        <label class="field half">
+          <span>Temperatura</span>
+          <select id="setUnit">
+            <option value="c">Celsius (°C)</option>
+            <option value="f">Fahrenheit (°F)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-title">Modo noturno</div>
+      <p class="hint">No horário escolhido a tela fica quase apagada, só com um relógio discreto. Toque na tela para despertar por 1 minuto.</p>
+      <label class="check"><input id="setNightMode" type="checkbox"><span>Ativar modo noturno automático</span></label>
+      <div class="form-row">
+        <label class="field half">
+          <span>Começa às</span>
+          <input id="setNightStart" type="time" value="23:00">
+        </label>
+        <label class="field half">
+          <span>Termina às</span>
+          <input id="setNightEnd" type="time" value="07:00">
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-title">Fotos de fundo</div>
+      <p class="hint">Toque no botão <b>+ Fotos do iPad</b> do widget Galeria para escolher fotos da galeria do iPad. Elas são enviadas para a nuvem e aparecem no widget a cada 15 segundos e no fundo conforme o tempo abaixo.</p>
+      <label class="field">
+        <span>Tempo de cada foto: <b id="photoIntervalLabel">45s</b></span>
+        <input id="setPhotoInterval" type="range" min="10" max="300" step="5" value="45">
+      </label>
+    </div>
+
+    <div class="form-section">
+      <div class="form-title">Estações de rádio</div>
+      <p class="hint">Use o endereço direto do stream (MP3/AAC), começando com http:// ou https://. O áudio toca direto no iPad; se ele não conseguir, o painel tenta pelo servidor do painel.</p>
+      <div id="stationsEditor"></div>
+      <button id="btnAddStation" class="btn ghost small-btn">+ Adicionar estação</button>
+    </div>
+
+    <div class="sheet-actions">
+      <button id="btnSaveSettings" class="btn primary">Salvar e fechar</button>
+      <button id="btnCancelSettings" class="btn ghost">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<audio id="radio" preload="none"></audio>
+
+<script>
+  /* Endereco do backend na nuvem (Cloudflare Worker). Vazio = modo somente local. */
+  window.PAINEL_API = '';
+</script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
